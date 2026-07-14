@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TiggerShop888 - ร้านสะดวกซื้อออนไลน์</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --green: #007140;
+    --green-light: #00a65a;
+    --orange: #f47920;
+    --orange-light: #ff9a3c;
+    --red: #e63946;
+    --bg: #f5f6fa;
+    --white: #ffffff;
+    --gray: #8892a4;
+    --gray-light: #eef0f5;
+    --text: #1a1f36;
+    --text-sub: #6b7280;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.12);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Prompt', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    max-width: 430px;
+    margin: 0 auto;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCREENS ─── */
+  .screen { display: none; min-height: 100vh; flex-direction: column; }
+  .screen.active { display: flex; }
+
+  /* ─── LOGIN SCREEN ─── */
+  #screen-login {
+    background: linear-gradient(160deg, var(--green) 0%, var(--green-light) 50%, #00c47a 100%);
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+  }
+
+  .login-logo {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .login-logo .logo-badge {
+    width: 80px; height: 80px;
+    background: var(--white);
+    border-radius: 24px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 36px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+
+  .login-logo h1 {
+    font-size: 28px; font-weight: 700;
+    color: white; letter-spacing: -0.5px;
+  }
+
+  .login-logo p { color: rgba(255,255,255,0.8); font-size: 14px; margin-top: 4px; }
+
+  .login-card {
+    background: white;
+    border-radius: 24px;
+    padding: 28px 24px;
+    width: 100%;
+    box-shadow: var(--shadow-md);
+  }
+
+  .login-card h2 { font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+
+  .input-group { margin-bottom: 14px; }
+  .input-group label { font-size: 13px; color: var(--text-sub); margin-bottom: 6px; display: block; }
+  .input-group input {
+    width: 100%; padding: 13px 16px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: var(--radius-sm);
+    font-family: 'Prompt', sans-serif;
+    font-size: 15px; color: var(--text);
+    outline: none; transition: border-color .2s;
+  }
+  .input-group input:focus { border-color: var(--green-light); }
+
+  .btn {
+    width: 100%; padding: 14px;
+    border: none; border-radius: var(--radius-sm);
+    font-family: 'Prompt', sans-serif;
+    font-size: 15px; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    color: white;
+  }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-fb {
+    background: #1877f2; color: white;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-top: 10px;
+  }
+
+  .btn-google {
+    background: white; color: var(--text);
+    border: 1.5px solid #e5e7eb;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-top: 8px;
+  }
+
+  .divider {
+    text-align: center; margin: 14px 0;
+    font-size: 13px; color: var(--gray);
+    position: relative;
+  }
+  .divider::before, .divider::after {
+    content: ''; position: absolute; top: 50%;
+    width: 38%; height: 1px; background: #e5e7eb;
+  }
+  .divider::before { left: 0; }
+  .divider::after { right: 0; }
+
+  .login-note {
+    text-align: center; margin-top: 10px;
+    font-size: 12px; color: var(--gray);
+  }
+
+  /* ─── TOP NAV ─── */
+  .topbar {
+    background: var(--white);
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: var(--shadow);
+    position: sticky; top: 0; z-index: 100;
+  }
+
+  .topbar .logo {
+    font-size: 20px; font-weight: 700;
+    color: var(--green);
+    flex: 1;
+  }
+
+  .topbar .logo span { color: var(--orange); }
+
+  .topbar-actions { display: flex; gap: 8px; align-items: center; }
+
+  .icon-btn {
+    width: 38px; height: 38px;
+    border: none; background: var(--gray-light);
+    border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; position: relative;
+  }
+
+  .badge {
+    position: absolute; top: -2px; right: -2px;
+    background: var(--red); color: white;
+    font-size: 10px; font-weight: 700;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid white;
+  }
+
+  /* ─── HOME SCREEN ─── */
+  #screen-home { background: var(--bg); }
+
+  .hero-banner {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+    margin: 16px; border-radius: var(--radius);
+    padding: 20px;
+    color: white;
+    display: flex; align-items: center; justify-content: space-between;
+    overflow: hidden; position: relative;
+  }
+
+  .hero-banner::after {
+    content: '🛍️';
+    position: absolute; right: -10px; bottom: -15px;
+    font-size: 80px; opacity: 0.15;
+  }
+
+  .hero-banner h2 { font-size: 18px; font-weight: 700; }
+  .hero-banner p { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+
+  .hero-badge {
+    background: var(--orange);
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Categories */
+  .section-title {
+    padding: 16px 20px 10px;
+    font-size: 16px; font-weight: 600;
+  }
+
+  .categories {
+    display: flex; gap: 10px;
+    padding: 0 20px 8px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .categories::-webkit-scrollbar { display: none; }
+
+  .cat-chip {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    background: white; border: none;
+    border-radius: var(--radius-sm); padding: 10px 14px;
+    cursor: pointer; transition: all .2s;
+    box-shadow: var(--shadow); min-width: 64px;
+    font-family: 'Prompt', sans-serif;
+  }
+
+  .cat-chip span:first-child { font-size: 22px; }
+  .cat-chip span:last-child { font-size: 11px; color: var(--text-sub); white-space: nowrap; }
+  .cat-chip.active { background: var(--green); }
+  .cat-chip.active span:last-child { color: rgba(255,255,255,0.9); }
+
+  /* Products Grid */
+  .products-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; padding: 0 16px 100px;
+  }
+
+  .product-card {
+    background: white; border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow);
+    cursor: pointer; transition: transform .15s;
+    position: relative;
+  }
+  .product-card:active { transform: scale(0.97); }
+
+  .product-card.out-of-stock { opacity: 0.6; }
+
+  .out-badge {
+    position: absolute; top: 8px; right: 8px;
+    background: var(--red); color: white;
+    font-size: 10px; font-weight: 700;
+    padding: 3px 8px; border-radius: 20px;
+  }
+
+  .product-img {
+    width: 100%; height: 130px;
+    object-fit: cover;
+    background: var(--gray-light);
+  }
+
+  .product-img-placeholder {
+    width: 100%; height: 130px;
+    background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+  }
+
+  .product-info { padding: 10px 12px; }
+  .product-name { font-size: 13px; font-weight: 500; line-height: 1.3; }
+  .product-desc { font-size: 11px; color: var(--text-sub); margin-top: 2px; }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 8px;
+  }
+  .product-price { font-size: 16px; font-weight: 700; color: var(--green); }
+
+  .add-btn {
+    width: 30px; height: 30px;
+    background: var(--green); color: white;
+    border: none; border-radius: 50%;
+    font-size: 20px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Prompt', sans-serif;
+    line-height: 1;
+  }
+
+  /* ─── CART SCREEN ─── */
+  #screen-cart { background: var(--bg); }
+
+  .cart-item {
+    background: white; margin: 8px 16px;
+    border-radius: var(--radius); padding: 14px;
+    display: flex; gap: 12px; align-items: center;
+    box-shadow: var(--shadow);
+  }
+
+  .cart-item-img {
+    width: 60px; height: 60px; border-radius: var(--radius-sm);
+    object-fit: cover; background: var(--gray-light);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-size: 14px; font-weight: 500; }
+  .cart-item-price { font-size: 13px; color: var(--green); font-weight: 600; margin-top: 2px; }
+
+  .qty-control {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .qty-btn {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1.5px solid #e5e7eb; background: white;
+    font-size: 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qty-btn.minus { color: var(--red); border-color: var(--red); }
+  .qty-btn.plus { color: var(--green); border-color: var(--green); }
+  .qty-num { font-size: 15px; font-weight: 600; min-width: 20px; text-align: center; }
+
+  .cart-summary {
+    background: white; margin: 8px 16px;
+    border-radius: var(--radius); padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .summary-row {
+    display: flex; justify-content: space-between;
+    font-size: 14px; margin-bottom: 8px;
+  }
+  .summary-row.total {
+    font-size: 17px; font-weight: 700;
+    border-top: 1.5px solid var(--gray-light);
+    padding-top: 10px; margin-top: 4px;
+  }
+  .summary-row.total .price { color: var(--green); }
+
+  .checkout-area {
+    padding: 16px; margin-bottom: 80px;
+  }
+
+  .btn-checkout {
+    width: 100%; padding: 16px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    color: white; border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Prompt', sans-serif;
+    font-size: 16px; font-weight: 700;
+    cursor: pointer; display: flex;
+    align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 4px 16px rgba(244,121,32,0.35);
+  }
+
+  .empty-cart {
+    flex: 1; display: flex;
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; padding-bottom: 80px;
+  }
+  .empty-cart .emoji { font-size: 64px; }
+  .empty-cart p { color: var(--text-sub); font-size: 15px; }
+
+  /* ─── ORDER SCREEN ─── */
+  .order-success {
+    flex: 1; display: flex;
+    flex-direction: column; align-items: center; justify-content: center;
+    padding: 40px 24px; text-align: center; background: var(--bg);
+  }
+
+  .success-icon {
+    width: 100px; height: 100px;
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 48px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 32px rgba(0,113,64,0.3);
+    animation: pop .4s ease;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    80% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .order-id {
+    background: var(--gray-light); padding: 6px 20px;
+    border-radius: 20px; font-size: 13px; color: var(--text-sub);
+    margin: 8px 0 16px;
+  }
+
+  /* ─── BOTTOM NAV ─── */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 430px;
+    background: white;
+    display: flex; align-items: center;
+    padding: 10px 0 20px;
+    box-shadow: 0 -2px 16px rgba(0,0,0,0.08);
+    z-index: 200;
+  }
+
+  .nav-btn {
+    flex: 1; border: none; background: none;
+    font-family: 'Prompt', sans-serif;
+    cursor: pointer; padding: 4px 0;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 3px;
+    font-size: 10px; color: var(--gray);
+    transition: color .15s;
+  }
+  .nav-btn .nav-icon { font-size: 22px; }
+  .nav-btn.active { color: var(--green); }
+
+  /* ─── SELLER MODAL ─── */
+  .modal-overlay {
+    display: none; position: fixed;
+    inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 500; align-items: flex-end;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal-sheet {
+    background: white; width: 100%;
+    max-width: 430px; margin: 0 auto;
+    border-radius: 24px 24px 0 0;
+    padding: 24px 24px 40px;
+    animation: slideUp .25s ease;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(60px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-handle {
+    width: 40px; height: 4px;
+    background: #e5e7eb; border-radius: 2px;
+    margin: 0 auto 20px;
+  }
+
+  .pin-input {
+    display: flex; gap: 10px; justify-content: center; margin: 20px 0;
+  }
+
+  .pin-input input {
+    width: 48px; height: 56px;
+    text-align: center; font-size: 20px; font-weight: 700;
+    border: 2px solid #e5e7eb; border-radius: var(--radius-sm);
+    font-family: 'Prompt', sans-serif;
+    outline: none; transition: border-color .2s;
+    background: var(--bg);
+  }
+  .pin-input input:focus { border-color: var(--green); background: white; }
+
+  .pin-error {
+    color: var(--red); font-size: 13px; text-align: center;
+    min-height: 20px; margin-top: -8px;
+  }
+
+  /* ─── SELLER SCREEN ─── */
+  #screen-seller { background: var(--bg); }
+
+  .seller-topbar {
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    padding: 16px 20px;
+    color: white;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .seller-topbar h2 { flex: 1; font-size: 18px; font-weight: 700; }
+
+  .live-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #4ade80;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .order-card {
+    background: white; margin: 8px 16px;
+    border-radius: var(--radius); padding: 16px;
+    box-shadow: var(--shadow);
+    animation: slideIn .3s ease;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  .order-card-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .order-card-id { font-size: 13px; font-weight: 700; color: var(--green); }
+
+  .order-status {
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 11px; font-weight: 600;
+  }
+  .status-new { background: #fef3c7; color: #d97706; }
+  .status-done { background: #d1fae5; color: #065f46; }
+
+  .order-items-list { font-size: 13px; color: var(--text-sub); margin-bottom: 10px; }
+  .order-total-row {
+    display: flex; justify-content: space-between;
+    align-items: center; border-top: 1px solid var(--gray-light);
+    padding-top: 10px;
+  }
+  .order-total-price { font-size: 16px; font-weight: 700; color: var(--text); }
+
+  .btn-done {
+    padding: 8px 18px; border-radius: 20px;
+    background: var(--green); color: white;
+    border: none; font-family: 'Prompt', sans-serif;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn-done:disabled {
+    background: var(--gray-light); color: var(--gray);
+  }
+
+  /* stock toggle */
+  .stock-bar {
+    background: white; margin: 8px 16px;
+    border-radius: var(--radius); padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .stock-bar h3 { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+
+  .stock-list {
+    display: flex; flex-direction: column; gap: 8px;
+    max-height: 200px; overflow-y: auto;
+  }
+
+  .stock-item {
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .stock-toggle {
+    width: 40px; height: 22px; border-radius: 11px;
+    border: none; cursor: pointer; position: relative;
+    transition: background .2s; flex-shrink: 0;
+  }
+  .stock-toggle.in { background: var(--green-light); }
+  .stock-toggle.out { background: #e5e7eb; }
+  .stock-toggle::after {
+    content: ''; position: absolute;
+    width: 18px; height: 18px; background: white;
+    border-radius: 50%; top: 2px;
+    transition: left .2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .stock-toggle.in::after { left: 20px; }
+  .stock-toggle.out::after { left: 2px; }
+
+  .stock-name { font-size: 13px; flex: 1; }
+  .stock-label { font-size: 11px; font-weight: 600; }
+  .stock-toggle.in + .stock-name + .stock-label { color: var(--green); }
+  .stock-toggle.out + .stock-name + .stock-label { color: var(--gray); }
+
+  .seller-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin: 0 16px 8px;
+  }
+
+  .stat-card {
+    background: white; border-radius: var(--radius-sm);
+    padding: 14px; box-shadow: var(--shadow);
+    text-align: center;
+  }
+
+  .stat-num { font-size: 24px; font-weight: 700; color: var(--green); }
+  .stat-label { font-size: 11px; color: var(--text-sub); margin-top: 2px; }
+
+  /* profile */
+  #screen-profile { background: var(--bg); align-items: stretch; }
+
+  .profile-header {
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    padding: 40px 20px 30px; text-align: center; color: white;
+  }
+
+  .avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: white; margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+
+  .profile-name { font-size: 18px; font-weight: 700; }
+  .profile-email { font-size: 13px; opacity: 0.8; margin-top: 2px; }
+
+  .menu-list { margin: 16px; background: white; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+
+  .menu-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px; border-bottom: 1px solid var(--gray-light);
+    cursor: pointer;
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item .menu-icon { font-size: 20px; width: 32px; text-align: center; }
+  .menu-item .menu-label { flex: 1; font-size: 14px; }
+  .menu-item .menu-arrow { color: var(--gray); }
+
+  .btn-logout {
+    margin: 8px 16px 100px; padding: 14px;
+    background: white; color: var(--red);
+    border: 1.5px solid #fecaca; border-radius: var(--radius-sm);
+    font-family: 'Prompt', sans-serif;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    width: calc(100% - 32px);
+  }
+
+  /* notification toast */
+  .toast {
+    position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+    background: var(--text); color: white;
+    padding: 12px 24px; border-radius: 24px;
+    font-size: 13px; z-index: 1000;
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s;
+    white-space: nowrap;
+    max-width: 90%;
+  }
+  .toast.show { opacity: 1; }
+
+  /* order notification bell */
+  .order-notification {
+    position: fixed; bottom: 80px; right: 16px;
+    background: var(--orange); color: white;
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    box-shadow: var(--shadow-md);
+    font-size: 13px; font-weight: 600;
+    z-index: 300;
+    display: none;
+    animation: bounce .5s;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* scrollable content areas */
+  .scroll-area { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+  .seller-scroll { flex: 1; overflow-y: auto; padding-bottom: 20px; }
+</style>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getDatabase, ref, push, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA_IBCo-lpXXHRcRFDPR5jCgP99lLYe66E",
+    authDomain: "tiggershop888.firebaseapp.com",
+    databaseURL: "https://tiggershop888-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "tiggershop888",
+    storageBucket: "tiggershop888.firebasestorage.app",
+    messagingSenderId: "301541273678",
+    appId: "1:301541273678:web:acd40662ec6f4c18b6d31f",
+    measurementId: "G-FY2CH4XZ3H"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // Make Firebase functions available globally
+  window._fbDb = db;
+  window._fbRef = ref;
+  window._fbPush = push;
+  window._fbOnValue = onValue;
+  window._fbUpdate = update;
+  window._firebaseReady = true;
+
+  // Listen for new orders (for seller mode)
+  onValue(ref(db, 'orders'), (snapshot) => {
+    const data = snapshot.val();
+    if (!data) return;
+    
+    const orderList = Object.entries(data).map(([key, val]) => ({...val, fbKey: key}));
+    orderList.sort((a, b) => b.timestamp - a.timestamp);
+    
+    const prevCount = window._prevOrderCount || 0;
+    window._prevOrderCount = orderList.length;
+    
+    // Update global orders array
+    window._fbOrders = orderList;
+    
+    // If seller is active and new order came in
+    if (window.sellerActive && orderList.length > prevCount && prevCount > 0) {
+      const newest = orderList[0];
+      const notif = document.getElementById('order-notif');
+      if (notif) {
+        notif.style.display = 'block';
+        notif.textContent = '🛎️ ออเดอร์ใหม่ #' + newest.id;
+        setTimeout(() => notif.style.display = 'none', 5000);
+      }
+      // Play sound effect
+      try {
+        const ctx = new AudioContext();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.connect(g); g.connect(ctx.destination);
+        o.frequency.value = 880; g.gain.value = 0.3;
+        o.start(); o.stop(ctx.currentTime + 0.15);
+      } catch(e) {}
+    }
+    
+    // Re-render orders if seller screen is active
+    if (window.sellerActive) {
+      window._renderFbOrders && window._renderFbOrders();
+    }
+  });
+
+  console.log("Firebase connected!");
+</script>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ LOGIN ═══════════════════════════════ -->
+<div id="screen-login" class="screen active">
+  <div class="login-logo">
+    <div class="logo-badge">🏪</div>
+    <h1>TiggerShop888</h1>
+    <p>ร้านสะดวกซื้อออนไลน์</p>
+  </div>
+  <div class="login-card">
+    <h2>เข้าสู่ระบบ</h2>
+    <div class="input-group">
+      <label>อีเมล</label>
+      <input type="email" id="login-email" placeholder="your@email.com" value="demo@tiggershop.com">
+    </div>
+    <div class="input-group">
+      <label>รหัสผ่าน</label>
+      <input type="password" id="login-pass" placeholder="••••••••" value="demo1234">
+    </div>
+    <button class="btn btn-primary" onclick="doLogin()">เข้าสู่ระบบ</button>
+    <div class="divider">หรือ</div>
+    <button class="btn btn-fb" onclick="doSocialLogin('Facebook')">
+      <span>📘</span> เข้าสู่ระบบด้วย Facebook
+    </button>
+    <button class="btn btn-google" onclick="doSocialLogin('Google')">
+      <img src="https://www.google.com/favicon.ico" width="16" height="16"> เข้าสู่ระบบด้วย Google
+    </button>
+    <p class="login-note">📌 Demo: กรอกอะไรก็ได้แล้วกดเข้าสู่ระบบ</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ HOME ═══════════════════════════════ -->
+<div id="screen-home" class="screen">
+  <div class="topbar">
+    <div class="logo">TiggerShop<span>888</span></div>
+    <div style="font-size:12px; color:var(--text-sub);">📍 สาขาใกล้บ้าน</div>
+    <div class="topbar-actions">
+      <button class="icon-btn" onclick="openSellerModal()">🔑</button>
+      <button class="icon-btn" onclick="showScreen('cart')">
+        🛒
+        <span class="badge" id="cart-badge" style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="scroll-area">
+    <div class="hero-banner">
+      <div>
+        <h2>สั่งง่าย รับไว<br>ที่ร้านใกล้บ้าน</h2>
+        <p>สินค้ากว่า 50 รายการ</p>
+      </div>
+      <div class="hero-badge">ลด 10%<br>วันนี้!</div>
+    </div>
+
+    <p class="section-title">หมวดหมู่</p>
+    <div class="categories" id="categories"></div>
+
+    <p class="section-title" id="category-label">สินค้าทั้งหมด</p>
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ CART ═══════════════════════════════ -->
+<div id="screen-cart" class="screen">
+  <div class="topbar">
+    <button class="icon-btn" onclick="showScreen('home')" style="background:none; font-size:22px;">←</button>
+    <div class="logo" style="font-size:16px">ตะกร้าสินค้า</div>
+  </div>
+  <div class="scroll-area" id="cart-content"></div>
+</div>
+
+<!-- ═══════════════════════════════ ORDER SUCCESS ═══════════════════════════════ -->
+<div id="screen-order" class="screen">
+  <div class="order-success">
+    <div class="success-icon">✅</div>
+    <h2 style="font-size:22px; font-weight:700">สั่งซื้อสำเร็จ!</h2>
+    <div class="order-id" id="order-id-display"></div>
+    <p style="color:var(--text-sub); font-size:14px; line-height:1.6">ทางร้านได้รับออเดอร์ของคุณแล้ว<br>กรุณารอรับสินค้าที่เคาน์เตอร์</p>
+    <div style="background:var(--gray-light); border-radius:var(--radius); padding:16px; margin:20px 0; width:100%;">
+      <div style="font-size:13px; color:var(--text-sub); margin-bottom:8px">รายการที่สั่ง</div>
+      <div id="order-items-display" style="font-size:14px;"></div>
+      <div style="border-top:1px solid #ddd; margin-top:10px; padding-top:10px; display:flex; justify-content:space-between;">
+        <span style="font-weight:600">รวมทั้งหมด</span>
+        <span id="order-total-display" style="font-weight:700; color:var(--green)"></span>
+      </div>
+    </div>
+    <button class="btn btn-primary" style="max-width:200px" onclick="backToHome()">กลับหน้าหลัก</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ PROFILE ═══════════════════════════════ -->
+<div id="screen-profile" class="screen">
+  <div class="profile-header">
+    <div class="avatar">👤</div>
+    <div class="profile-name" id="profile-name">ผู้ใช้งาน</div>
+    <div class="profile-email" id="profile-email">demo@tiggershop.com</div>
+  </div>
+  <div class="menu-list">
+    <div class="menu-item"><span class="menu-icon">📦</span><span class="menu-label">ประวัติการสั่งซื้อ</span><span class="menu-arrow">›</span></div>
+    <div class="menu-item"><span class="menu-icon">📍</span><span class="menu-label">ที่อยู่ของฉัน</span><span class="menu-arrow">›</span></div>
+    <div class="menu-item"><span class="menu-icon">💳</span><span class="menu-label">วิธีชำระเงิน</span><span class="menu-arrow">›</span></div>
+    <div class="menu-item"><span class="menu-icon">🔔</span><span class="menu-label">การแจ้งเตือน</span><span class="menu-arrow">›</span></div>
+    <div class="menu-item" onclick="openSellerModal()"><span class="menu-icon">🔑</span><span class="menu-label">โหมดผู้ขาย</span><span class="menu-arrow">›</span></div>
+  </div>
+  <button class="btn-logout" onclick="logout()">ออกจากระบบ</button>
+</div>
+
+<!-- ═══════════════════════════════ SELLER ═══════════════════════════════ -->
+<div id="screen-seller" class="screen">
+  <div class="seller-topbar">
+    <button style="border:none;background:none;color:white;font-size:22px;cursor:pointer" onclick="showScreen('home')">←</button>
+    <h2>โหมดผู้รับออเดอร์</h2>
+    <div class="live-dot"></div>
+    <span style="font-size:12px; margin-left:4px; opacity:0.9">LIVE</span>
+  </div>
+
+  <div class="seller-scroll">
+    <div style="padding: 12px 16px 4px; font-size:13px; color:var(--text-sub)">📊 สถิติวันนี้</div>
+    <div class="seller-stats">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-orders">0</div>
+        <div class="stat-label">ออเดอร์ทั้งหมด</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-revenue">฿0</div>
+        <div class="stat-label">รายได้รวม</div>
+      </div>
+    </div>
+
+    <!-- Stock Management -->
+    <div class="stock-bar">
+      <h3>🏷️ แจ้งสินค้าหมด / มีสินค้า</h3>
+      <div class="stock-list" id="stock-list"></div>
+    </div>
+
+    <div style="padding: 12px 16px 4px; font-size:13px; color:var(--text-sub)">🛎️ รายการออเดอร์</div>
+    <div id="orders-list">
+      <div style="text-align:center; padding:40px; color:var(--text-sub); font-size:14px;">
+        ยังไม่มีออเดอร์ใหม่<br>
+        <span style="font-size:11px">ออเดอร์จะปรากฏเมื่อลูกค้าสั่งซื้อ</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ BOTTOM NAV ═══════════════════════════════ -->
+<nav class="bottom-nav" id="bottom-nav" style="display:none">
+  <button class="nav-btn active" id="nav-home" onclick="showScreen('home')">
+    <span class="nav-icon">🏠</span>หน้าหลัก
+  </button>
+  <button class="nav-btn" id="nav-cart" onclick="showScreen('cart')">
+    <span class="nav-icon">🛒</span>ตะกร้า
+  </button>
+  <button class="nav-btn" id="nav-profile" onclick="showScreen('profile')">
+    <span class="nav-icon">👤</span>โปรไฟล์
+  </button>
+</nav>
+
+<!-- ═══════════════════════════════ SELLER MODAL ═══════════════════════════════ -->
+<div class="modal-overlay" id="seller-modal" onclick="closeSellerModal(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <h3 style="font-size:17px; font-weight:700; text-align:center">🔑 โหมดผู้ขาย</h3>
+    <p style="text-align:center; font-size:13px; color:var(--text-sub); margin-top:6px">ใส่รหัส 5 หลักเพื่อเข้าสู่โหมดผู้รับออเดอร์</p>
+    <div class="pin-input" id="pin-inputs"></div>
+    <p class="pin-error" id="pin-error"></p>
+    <button class="btn btn-primary" onclick="checkPin()">เข้าสู่โหมดผู้ขาย</button>
+    <button class="btn" style="margin-top:8px; background:var(--gray-light); color:var(--text-sub)" onclick="closeSellerModal()">ยกเลิก</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Order Notification -->
+<div class="order-notification" id="order-notif">🛎️ มีออเดอร์ใหม่!</div>
+
+<script>
+// ════════════════════════════════ DATA ════════════════════════════════
+
+const categories = [
+  { id: 'all', icon: '🛒', name: 'ทั้งหมด' },
+  { id: 'drink', icon: '🥤', name: 'เครื่องดื่ม' },
+  { id: 'snack', icon: '🍿', name: 'ขนม' },
+  { id: 'instant', icon: '🍜', name: 'อาหารสำเร็จรูป' },
+  { id: 'bakery', icon: '🧁', name: 'เบเกอรี่' },
+  { id: 'dairy', icon: '🥛', name: 'นม/ไข่' },
+  { id: 'hygiene', icon: '🧴', name: 'ของใช้' },
+  { id: 'ice', icon: '🧊', name: 'ไอศกรีม' },
+];
+
+const products = [
+  // เครื่องดื่ม
+  { id:1, cat:'drink', name:'น้ำเปล่าตราช้าง 600ml', price:10, emoji:'💧',
+    img:'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=300&q=80', inStock:true },
+  { id:2, cat:'drink', name:'เนสกาแฟ 3in1 กระป๋อง', price:25, emoji:'☕',
+    img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=300&q=80', inStock:true },
+  { id:3, cat:'drink', name:'น้ำส้มคั้น Tipco 350ml', price:35, emoji:'🍊',
+    img:'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=300&q=80', inStock:true },
+  { id:4, cat:'drink', name:'เกลือแร่ Pocari Sweat', price:22, emoji:'🏃',
+    img:'https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=300&q=80', inStock:true },
+  { id:5, cat:'drink', name:'ชาเขียว Oishi 350ml', price:18, emoji:'🍵',
+    img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=300&q=80', inStock:true },
+  { id:6, cat:'drink', name:'Red Bull กระป๋อง 250ml', price:38, emoji:'🐂',
+    img:'https://images.unsplash.com/photo-1606168094336-48f205522797?w=300&q=80', inStock:false },
+
+  // ขนม
+  { id:7, cat:'snack', name:'เลย์รสออริจินัล', price:20, emoji:'🥔',
+    img:'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=300&q=80', inStock:true },
+  { id:8, cat:'snack', name:'โปเต้โต้ชีส', price:15, emoji:'🧀',
+    img:'https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=300&q=80', inStock:true },
+  { id:9, cat:'snack', name:'บิสกิตโอรีโอ', price:25, emoji:'🍪',
+    img:'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=300&q=80', inStock:true },
+  { id:10, cat:'snack', name:'ถั่วอบ Malee', price:30, emoji:'🥜',
+    img:'https://images.unsplash.com/photo-1536591375667-f0b4a55f78aa?w=300&q=80', inStock:true },
+
+  // อาหารสำเร็จรูป
+  { id:11, cat:'instant', name:'มาม่ารสต้มยำกุ้ง', price:7, emoji:'🍜',
+    img:'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=300&q=80', inStock:true },
+  { id:12, cat:'instant', name:'ข้าวไข่เจียวไมโครเวฟ', price:45, emoji:'🍳',
+    img:'https://images.unsplash.com/photo-1607532941433-304659e8198a?w=300&q=80', inStock:true },
+  { id:13, cat:'instant', name:'ซีพีไก่ย่างซอสเกาหลี', price:55, emoji:'🍗',
+    img:'https://images.unsplash.com/photo-1598514983318-2f64f8f4796c?w=300&q=80', inStock:false },
+  { id:14, cat:'instant', name:'ข้าวกล่องหมูกระเพรา', price:49, emoji:'🍚',
+    img:'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=300&q=80', inStock:true },
+
+  // เบเกอรี่
+  { id:15, cat:'bakery', name:'โดนัทช็อคโกแลต', price:25, emoji:'🍩',
+    img:'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=300&q=80', inStock:true },
+  { id:16, cat:'bakery', name:'ครัวซองต์เนย', price:35, emoji:'🥐',
+    img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=300&q=80', inStock:true },
+  { id:17, cat:'bakery', name:'แซนวิชทูน่า', price:39, emoji:'🥪',
+    img:'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=300&q=80', inStock:true },
+
+  // นม/ไข่
+  { id:18, cat:'dairy', name:'นมโฟร์โมสต์รสจืด 230ml', price:15, emoji:'🥛',
+    img:'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=300&q=80', inStock:true },
+  { id:19, cat:'dairy', name:'โยเกิร์ต Dutchmill', price:18, emoji:'🫙',
+    img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=300&q=80', inStock:true },
+  { id:20, cat:'dairy', name:'ไข่ไก่ม้าน้อย 6 ฟอง', price:45, emoji:'🥚',
+    img:'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=300&q=80', inStock:true },
+
+  // ของใช้
+  { id:21, cat:'hygiene', name:'ยาสีฟัน Colgate 80g', price:55, emoji:'🦷',
+    img:'https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=300&q=80', inStock:true },
+  { id:22, cat:'hygiene', name:'สบู่ Dove ก้อนเล็ก', price:29, emoji:'🧼',
+    img:'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=300&q=80', inStock:true },
+  { id:23, cat:'hygiene', name:'ผ้าอนามัย Whisper', price:49, emoji:'🌸',
+    img:'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=300&q=80', inStock:true },
+
+  // ไอศกรีม
+  { id:24, cat:'ice', name:'วอลล์มะม่วง', price:25, emoji:'🍦',
+    img:'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=300&q=80', inStock:true },
+  { id:25, cat:'ice', name:'ไอติมลิ้นจี่ Wall\'s', price:20, emoji:'🧃',
+    img:'https://images.unsplash.com/photo-1505394033641-40c6ad1178d7?w=300&q=80', inStock:true },
+  { id:26, cat:'ice', name:'Magnum Double Caramel', price:65, emoji:'🍫',
+    img:'https://images.unsplash.com/photo-1633353915167-00e23ad03968?w=300&q=80', inStock:false },
+];
+
+// ════════════════════════════════ STATE ════════════════════════════════
+let cart = {};
+let currentUser = null;
+let currentCat = 'all';
+let outOfStock = new Set(products.filter(p => !p.inStock).map(p => p.id));
+let orders = [];
+let orderCounter = 1000;
+let sellerActive = false;
+
+// ════════════════════════════════ INIT ════════════════════════════════
+function init() {
+  renderCategories();
+  renderProducts();
+  renderPinInputs();
+  renderStockList();
+}
+
+// ════════════════════════════════ LOGIN ════════════════════════════════
+function doLogin() {
+  const email = document.getElementById('login-email').value || 'demo@tiggershop.com';
+  const name = email.split('@')[0] || 'ผู้ใช้งาน';
+  currentUser = { email, name };
+  document.getElementById('profile-name').textContent = name;
+  document.getElementById('profile-email').textContent = email;
+  document.getElementById('bottom-nav').style.display = 'flex';
+  showScreen('home');
+}
+
+function doSocialLogin(provider) {
+  showToast(`📌 โหมด Demo: จำลองล็อกอิน ${provider}`);
+  setTimeout(() => {
+    currentUser = { email: `user@${provider.toLowerCase()}.com`, name: `ผู้ใช้ ${provider}` };
+    document.getElementById('profile-name').textContent = currentUser.name;
+    document.getElementById('profile-email').textContent = currentUser.email;
+    document.getElementById('bottom-nav').style.display = 'flex';
+    showScreen('home');
+  }, 800);
+}
+
+function logout() {
+  currentUser = null;
+  cart = {};
+  document.getElementById('bottom-nav').style.display = 'none';
+  showScreen('login');
+}
+
+// ════════════════════════════════ SCREENS ════════════════════════════════
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+
+  ['home','cart','profile'].forEach(n => {
+    document.getElementById('nav-' + n)?.classList.remove('active');
+  });
+  if (['home','cart','profile'].includes(name)) {
+    document.getElementById('nav-' + name)?.classList.add('active');
+  }
+
+  if (name === 'cart') renderCart();
+  if (name === 'seller') {
+    renderOrders();
+    // Force refresh from Firebase immediately
+    if (window._fbOrders) renderOrders();
+  }
+}
+
+// ════════════════════════════════ CATEGORIES ════════════════════════════════
+function renderCategories() {
+  const el = document.getElementById('categories');
+  el.innerHTML = categories.map(c => `
+    <button class="cat-chip ${c.id === currentCat ? 'active' : ''}" onclick="selectCat('${c.id}')">
+      <span>${c.icon}</span>
+      <span>${c.name}</span>
+    </button>
+  `).join('');
+}
+
+function selectCat(id) {
+  currentCat = id;
+  const cat = categories.find(c => c.id === id);
+  document.getElementById('category-label').textContent =
+    id === 'all' ? 'สินค้าทั้งหมด' : cat.icon + ' ' + cat.name;
+  renderCategories();
+  renderProducts();
+}
+
+// ════════════════════════════════ PRODUCTS ════════════════════════════════
+function renderProducts() {
+  const el = document.getElementById('products-grid');
+  const filtered = currentCat === 'all' ? products : products.filter(p => p.cat === currentCat);
+
+  el.innerHTML = filtered.map(p => {
+    const oos = outOfStock.has(p.id);
+    return `
+    <div class="product-card ${oos ? 'out-of-stock' : ''}" onclick="${oos ? '' : `addToCart(${p.id})`}">
+      ${oos ? '<span class="out-badge">หมด</span>' : ''}
+      <img class="product-img" src="${p.img}" alt="${p.name}"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+           loading="lazy">
+      <div class="product-img-placeholder" style="display:none">${p.emoji}</div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-footer">
+          <div class="product-price">฿${p.price}</div>
+          ${oos ? '<span style="font-size:11px;color:var(--red)">หมด</span>' :
+            `<button class="add-btn" onclick="event.stopPropagation(); addToCart(${p.id})">+</button>`}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════ CART ════════════════════════════════
+function addToCart(id) {
+  const p = products.find(p => p.id === id);
+  if (!p || outOfStock.has(id)) return;
+  cart[id] = (cart[id] || 0) + 1;
+  updateCartBadge();
+  showToast(`✅ เพิ่ม "${p.name}" ในตะกร้าแล้ว`);
+}
+
+function updateCartBadge() {
+  const total = Object.values(cart).reduce((a,b) => a+b, 0);
+  const badge = document.getElementById('cart-badge');
+  if (total > 0) {
+    badge.style.display = 'flex';
+    badge.textContent = total;
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+function changeQty(id, delta) {
+  if (!cart[id]) return;
+  cart[id] += delta;
+  if (cart[id] <= 0) delete cart[id];
+  updateCartBadge();
+  renderCart();
+}
+
+function renderCart() {
+  const el = document.getElementById('cart-content');
+  const items = Object.entries(cart);
+
+  if (items.length === 0) {
+    el.innerHTML = `
+      <div class="empty-cart">
+        <div class="emoji">🛒</div>
+        <p>ตะกร้าว่างเปล่า</p>
+        <button class="btn btn-primary" style="max-width:180px" onclick="showScreen('home')">เลือกซื้อสินค้า</button>
+      </div>`;
+    return;
+  }
+
+  let total = 0;
+  const itemsHtml = items.map(([id, qty]) => {
+    const p = products.find(p => p.id == id);
+    const sub = p.price * qty;
+    total += sub;
+    return `
+    <div class="cart-item">
+      <div class="cart-item-img">
+        <img src="${p.img}" style="width:60px;height:60px;border-radius:10px;object-fit:cover"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none">${p.emoji}</span>
+      </div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${p.name}</div>
+        <div class="cart-item-price">฿${sub} (฿${p.price}/ชิ้น)</div>
+        <div class="qty-control" style="margin-top:6px">
+          <button class="qty-btn minus" onclick="changeQty(${id}, -1)">−</button>
+          <span class="qty-num">${qty}</span>
+          <button class="qty-btn plus" onclick="changeQty(${id}, 1)">+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const fee = 15;
+  const grandTotal = total + fee;
+
+  el.innerHTML = `
+    <div style="padding-top:8px">${itemsHtml}</div>
+    <div class="cart-summary">
+      <div class="summary-row"><span>ราคาสินค้า</span><span>฿${total}</span></div>
+      <div class="summary-row"><span>ค่าบริการ</span><span>฿${fee}</span></div>
+      <div class="summary-row total"><span>รวมทั้งหมด</span><span class="price">฿${grandTotal}</span></div>
+    </div>
+    <div class="checkout-area">
+      <button class="btn-checkout" onclick="placeOrder(${grandTotal})">
+        💳 ชำระเงิน ฿${grandTotal}
+      </button>
+      <p style="text-align:center; font-size:11px; color:var(--text-sub); margin-top:10px">
+        * ระบบการชำระเงินเป็น Demo เท่านั้น
+      </p>
+    </div>`;
+}
+
+function placeOrder(total) {
+  const orderId = 'ORD' + (++orderCounter);
+  const items = Object.entries(cart).map(([id, qty]) => {
+    const p = products.find(p => p.id == id);
+    return { id: parseInt(id), name: p.name, qty, price: p.price, emoji: p.emoji };
+  });
+
+  const order = { id: orderId, items, total, status: 'new', timestamp: Date.now() };
+
+  // Save to Firebase if available
+  if (window._firebaseReady && window._fbDb) {
+    window._fbPush(window._fbRef(window._fbDb, 'orders'), order);
+  } else {
+    // Fallback local
+    orders.unshift(order);
+  }
+
+  // show order screen
+  document.getElementById('order-id-display').textContent = `หมายเลขออเดอร์: ${orderId}`;
+  document.getElementById('order-items-display').innerHTML =
+    items.map(i => `<div style="display:flex;justify-content:space-between;margin-bottom:4px">
+      <span>${i.emoji} ${i.name} x${i.qty}</span>
+      <span>฿${i.price * i.qty}</span></div>`).join('');
+  document.getElementById('order-total-display').textContent = `฿${total}`;
+
+  cart = {};
+  updateCartBadge();
+  showScreen('order');
+}
+
+function backToHome() {
+  showScreen('home');
+}
+
+// ════════════════════════════════ SELLER PIN ════════════════════════════════
+const SELLER_PIN = '12345';
+
+function renderPinInputs() {
+  const el = document.getElementById('pin-inputs');
+  el.innerHTML = Array(5).fill(0).map((_, i) =>
+    `<input type="password" maxlength="1" id="pin-${i}"
+      oninput="pinNext(${i})" onkeydown="pinPrev(event,${i})"
+      inputmode="numeric">`
+  ).join('');
+}
+
+function pinNext(i) {
+  const val = document.getElementById(`pin-${i}`).value;
+  if (val && i < 4) document.getElementById(`pin-${i+1}`).focus();
+}
+
+function pinPrev(e, i) {
+  if (e.key === 'Backspace' && !document.getElementById(`pin-${i}`).value && i > 0) {
+    document.getElementById(`pin-${i-1}`).focus();
+  }
+}
+
+function openSellerModal() {
+  renderPinInputs();
+  document.getElementById('pin-error').textContent = '';
+  document.getElementById('seller-modal').classList.add('open');
+  setTimeout(() => document.getElementById('pin-0').focus(), 300);
+}
+
+function closeSellerModal(e) {
+  if (!e || e.target === document.getElementById('seller-modal')) {
+    document.getElementById('seller-modal').classList.remove('open');
+  }
+}
+
+function checkPin() {
+  const pin = Array(5).fill(0).map((_, i) =>
+    document.getElementById(`pin-${i}`).value
+  ).join('');
+
+  if (pin === SELLER_PIN) {
+    document.getElementById('seller-modal').classList.remove('open');
+    sellerActive = true;
+    renderOrders();
+    renderStockList();
+    showScreen('seller');
+  } else {
+    document.getElementById('pin-error').textContent = '❌ รหัสไม่ถูกต้อง ลองใหม่อีกครั้ง';
+    renderPinInputs();
+    setTimeout(() => document.getElementById('pin-0').focus(), 50);
+  }
+}
+
+// ════════════════════════════════ SELLER ORDERS ════════════════════════════════
+function renderOrders() {
+  const el = document.getElementById('orders-list');
+  // Use Firebase orders if available, fallback to local
+  const displayOrders = (window._fbOrders && window._fbOrders.length > 0) ? window._fbOrders : orders;
+  
+  const totalRevenue = displayOrders.filter(o => o.status === 'done').reduce((s, o) => s + o.total, 0);
+  document.getElementById('stat-orders').textContent = displayOrders.length;
+  document.getElementById('stat-revenue').textContent = '฿' + totalRevenue;
+
+  if (displayOrders.length === 0) {
+    el.innerHTML = `<div style="text-align:center; padding:40px; color:var(--text-sub); font-size:14px;">
+      ยังไม่มีออเดอร์ใหม่<br>
+      <span style="font-size:11px">ออเดอร์จะปรากฏเมื่อลูกค้าสั่งซื้อ</span></div>`;
+    return;
+  }
+
+  el.innerHTML = displayOrders.map(o => `
+    <div class="order-card">
+      <div class="order-card-header">
+        <span class="order-card-id">#${o.id}</span>
+        <span class="order-status ${o.status === 'done' ? 'status-done' : 'status-new'}">
+          ${o.status === 'done' ? '✅ เสร็จแล้ว' : '🔔 ใหม่'}
+        </span>
+      </div>
+      <div class="order-items-list">
+        ${o.items.map(i => `${i.emoji} ${i.name} ×${i.qty}`).join('<br>')}
+      </div>
+      <div class="order-total-row">
+        <span class="order-total-price">฿${o.total}</span>
+        <button class="btn-done" ${o.status === 'done' ? 'disabled' : ''}
+          onclick="markDone('${o.fbKey || o.id}', ${!o.fbKey})">
+          ${o.status === 'done' ? 'เสร็จแล้ว' : 'กดเสร็จ'}
+        </button>
+      </div>
+    </div>`).join('');
+}
+
+// Register Firebase render function
+window._renderFbOrders = renderOrders;
+
+function markDone(key, isLocal) {
+  if (!isLocal && window._firebaseReady && window._fbDb) {
+    // Update in Firebase
+    window._fbUpdate(window._fbRef(window._fbDb, 'orders/' + key), { status: 'done' });
+    showToast('✅ อัปเดตสถานะสำเร็จ');
+  } else {
+    const order = orders.find(o => o.id === key);
+    if (order) { order.status = 'done'; renderOrders(); }
+    showToast('✅ ออเดอร์เสร็จแล้ว');
+  }
+}
+
+// ════════════════════════════════ STOCK ════════════════════════════════
+function renderStockList() {
+  const el = document.getElementById('stock-list');
+  el.innerHTML = products.map(p => {
+    const isOut = outOfStock.has(p.id);
+    return `
+    <div class="stock-item">
+      <button class="stock-toggle ${isOut ? 'out' : 'in'}" onclick="toggleStock(${p.id})"></button>
+      <span class="stock-name">${p.emoji} ${p.name}</span>
+      <span class="stock-label" id="stock-label-${p.id}" style="color:${isOut ? 'var(--gray)' : 'var(--green)'}">
+        ${isOut ? 'หมด' : 'มี'}
+      </span>
+    </div>`;
+  }).join('');
+}
+
+function toggleStock(id) {
+  if (outOfStock.has(id)) {
+    outOfStock.delete(id);
+    const p = products.find(p => p.id === id);
+    if (p) p.inStock = true;
+  } else {
+    outOfStock.add(id);
+    const p = products.find(p => p.id === id);
+    if (p) p.inStock = false;
+  }
+  renderStockList();
+  renderProducts(); // update main listing too
+}
+
+// ════════════════════════════════ TOAST ════════════════════════════════
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+// ════════════════════════════════ START ════════════════════════════════
+init();
+</script>
+</body>
+</html>
